@@ -44,6 +44,10 @@
 #' @return "obsReviewed": TRUE if observation has been reviewed, FALSE otherwise
 #' @return "locationPrivate": TRUE if location is not a birding hotspot
 #' @return "subId": submission ID
+#' @return "exoticCategory":  If applicable, exotic species category. This column will be provided
+#'    if there are exotics or introduced species in the query. Return values are "N" for naturalized,
+#'    "P" for provisional, "X" for escapee, and NA for native. For more information see
+#'    \url{https://support.ebird.org/en/support/solutions/articles/48001218430}.
 #' @export
 #' @examples \dontrun{
 #' ebirdregion(loc = 'US', species = 'btbwar')
@@ -52,14 +56,16 @@
 #' ebirdregion('US-OH', max = 10, provisional = TRUE, hotspot = TRUE)
 #' }
 #' @author Rafael Maia \email{rm72@@zips.uakron.edu}
-#' @references \url{http://ebird.org/}
+#' @references \url{https://ebird.org/home}
 
 ebirdregion <-  function(loc, species = NULL, back = NULL, max = NULL, 
   locale = NULL, provisional = FALSE, hotspot = FALSE, simple = TRUE, 
   sleep = 0, key = NULL, ...)
 {
   Sys.sleep(sleep)
-  url <- paste0(ebase(), 'data/obs/', loc, '/recent/', species)
+  # A trailing slash (when species is NULL) gives a 404 from the API (#147)
+  url <- paste0(ebase(), 'data/obs/', loc, '/recent',
+                if (!is.null(species)) paste0('/', species))
 
   if (!is.null(back)) back <- round(back)
 

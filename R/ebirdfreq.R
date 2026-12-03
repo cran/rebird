@@ -54,7 +54,7 @@
 #' @importFrom utils read.delim
 #' @importFrom stats reshape
 #' @importFrom dplyr left_join
-#' @importFrom dplyr tbl_df
+#' @importFrom dplyr as_tibble
 #' @importFrom httr GET
 #' @importFrom httr stop_for_status
 #' @importFrom httr modify_url
@@ -67,7 +67,7 @@
 #' }
 #' @author Andy Teucher \email{andy.teucher@@gmail.com},
 #'    Sebastian Pardo \email{sebpardo@@gmail.com}
-#' @references \url{http://ebird.org/}
+#' @references \url{https://ebird.org/home}
 
 ebirdfreq <- function(loctype, loc, startyear = 1900, 
                       endyear = format(Sys.Date(), "%Y"),
@@ -93,11 +93,11 @@ ebirdfreq <- function(loctype, loc, startyear = 1900,
   args <- list(r = loc, bmo = startmonth, emo = endmonth, byr = startyear, 
                eyr = endyear, personal = "false", fmt = "tsv")
 
-  url <- "http://ebird.org/ebird/barchartData"
+  url <- "https://ebird.org/ebird/barchartData"
   url_full <- modify_url(url, query = args)
   message(url_full)
-  stop(
-    "This function has been made temporarily defunct as you now need to be 
+  .Defunct(
+    msg = "This function has been made temporarily defunct as you now need to be 
     logged into the eBird website to download frequency data, but we cannot 
     authenticate via the API to do so. This function will be reinstated
     when the frequency data become available through the API. In the meantime, 
@@ -105,12 +105,12 @@ ebirdfreq <- function(loctype, loc, startyear = 1900,
     the frequency data for the desired location and date. See
     https://github.com/ropensci/rebird/issues/82 for more information."
   )
-  
+  # nocov start
   ret <- GET(url, query = args, ...)
   stop_for_status(ret)
   asChar <- readBin(ret$content, "character")
-  freq <- tbl_df(read.delim(text = asChar, skip = 12, 
-                            stringsAsFactors = FALSE)[,-50])
+  freq <- as_tibble(read.delim(text = asChar, skip = 12, 
+                               stringsAsFactors = FALSE)[,-50])
   
   if (loctype == "hotspots" && all(is.na(freq[, -1]))) {
     warning("No observations returned, check hotspot code")
@@ -128,6 +128,6 @@ ebirdfreq <- function(loctype, loc, startyear = 1900,
     ss <- data.frame(sampleSize = unlist(freq[1, -1]))
     ss$monthQt <- rownames(ss)
     freq_long <- left_join(freq_long, ss, by = "monthQt")
-    tbl_df(freq_long)
-  }
+    as_tibble(freq_long)
+  } # nocov end
 }

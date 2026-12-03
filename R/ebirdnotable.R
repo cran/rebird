@@ -50,6 +50,10 @@
 #' @return "locationPrivate": TRUE if location is not a birding hotspot
 #'    automatic filters or a regional viewer, FALSE otherwise
 #' @return "subId": submission ID
+#' @return "exoticCategory":  If applicable, exotic species category. This column will be provided
+#'    if there are exotics or introduced species in the query. Return values are "N" for naturalized,
+#'    "P" for provisional, "X" for escapee, and NA for native. For more information see
+#'    \url{https://support.ebird.org/en/support/solutions/articles/48001218430}.
 #' @return "subnational2Code": county code (returned if simple=FALSE)
 #' @return "subnational2Name": county name (returned if simple=FALSE)
 #' @return "subnational1Code": state/province ISO code (returned if simple=FALSE)
@@ -73,7 +77,7 @@
 #' }
 #' @author Rafael Maia \email{rm72@@zips.uakron.edu},
 #'    Sebastian Pardo \email{sebpardo@@gmail.com}
-#' @references \url{http://ebird.org/}
+#' @references \url{https://ebird.org/home}
 
 ebirdnotable <-  function(lat = NULL, lng = NULL, dist = NULL, locID = NULL, region = NULL, 
   back = NULL, max = NULL, provisional = FALSE, hotspot = FALSE, 
@@ -119,16 +123,11 @@ ebirdnotable <-  function(lat = NULL, lng = NULL, dist = NULL, locID = NULL, reg
     loctype <- "region"
     url <- paste0(ebase(), 'data/obs/', region, '/recent/notable')
   } else {
-    # Get IP location information from http://freegeoip.net
+    # Get IP location
     loctype <- "lat/lng"
-    loc <- fromJSON(readLines("http://freegeoip.net/json/", warn = FALSE))
-    lat <- loc$latitude
-    lng <- loc$longitude
-    warning(paste("As no location was provided, your location",
-                  "was determined using your computer's public-facing IP",
-                  "address. This will likely not reflect your physical",
-                  "location if you are using a remote server or proxy.\n",
-                  "lat: ", lat, ", lng: ", lng))
+    loc <- getlatlng()
+    lat <- loc[1]
+    lng <- loc[2]
   }
 
   if (loctype == "lat/lng") {

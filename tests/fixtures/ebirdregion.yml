@@ -1,0 +1,125 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://api.ebird.org/v2/data/obs/US/recent/btbwar?back=15&maxResults=2
+  response:
+    status: 200
+    headers:
+      cache-control: no-cache, no-store, max-age=0, must-revalidate
+      content-encoding: gzip
+      content-type: application/json;charset=utf-8
+      date: Wed, 02 Dec 2026 03:04:01 GMT
+      expires: '0'
+      pragma: no-cache
+      ratelimit: '"policy";r=437,"burst";r=22'
+      ratelimit-policy: '"policy";q=500;w=3600,"burst";q=25;w=5'
+      strict-transport-security: max-age=31536000 ; includeSubDomains
+      vary:
+      - Accept-Encoding
+      - Origin
+      - Access-Control-Request-Method
+      - Access-Control-Request-Headers
+      x-content-type-options: nosniff
+      x-frame-options: DENY
+      x-xss-protection: '0'
+    body:
+      string: '[{"speciesCode":"btbwar","comName":"Black-throated Blue Warbler","sciName":"Setophaga
+        caerulescens","locId":"L47141280","locName":"Kendall square","obsDt":"2026-12-01
+        10:36","howMany":1,"lat":25.678463,"lng":-80.467873,"obsValid":true,"obsReviewed":false,"locationPrivate":true,"subId":"S414420195"},{"speciesCode":"btbwar","comName":"Black-throated
+        Blue Warbler","sciName":"Setophaga caerulescens","locId":"L1133945","locName":"Laurelhurst
+        Park","obsDt":"2026-12-01 09:18","howMany":1,"lat":45.5210223,"lng":-122.6255322,"obsValid":true,"obsReviewed":true,"locationPrivate":false,"subId":"S414417632"}]'
+  recorded_at: 2026-12-02 03:04:05
+- request:
+    method: GET
+    uri: https://api.ebird.org/v2/data/obs/US-OH/recent?maxResults=3&includeProvisional=true&hotspot=true
+  response:
+    status: 200
+    headers:
+      cache-control: no-cache, no-store, max-age=0, must-revalidate
+      content-encoding: gzip
+      content-type: application/json;charset=utf-8
+      date: Wed, 02 Dec 2026 03:04:01 GMT
+      expires: '0'
+      pragma: no-cache
+      ratelimit: '"policy";r=436,"burst";r=22'
+      ratelimit-policy: '"policy";q=500;w=3600,"burst";q=25;w=5'
+      strict-transport-security: max-age=31536000 ; includeSubDomains
+      vary:
+      - Accept-Encoding
+      - Origin
+      - Access-Control-Request-Method
+      - Access-Control-Request-Headers
+      x-content-type-options: nosniff
+      x-frame-options: DENY
+      x-xss-protection: '0'
+    body:
+      string: '[{"speciesCode":"coohaw","comName":"Cooper''s Hawk","sciName":"Astur
+        cooperii","locId":"L4565359","locName":"Olde Quarry Park","obsDt":"2026-12-01
+        18:15","howMany":1,"lat":40.0016211,"lng":-82.8084493,"obsValid":true,"obsReviewed":false,"locationPrivate":false,"subId":"S414465528"},{"speciesCode":"baleag","comName":"Bald
+        Eagle","sciName":"Haliaeetus leucocephalus","locId":"L4565359","locName":"Olde
+        Quarry Park","obsDt":"2026-12-01 18:15","howMany":3,"lat":40.0016211,"lng":-82.8084493,"obsValid":true,"obsReviewed":false,"locationPrivate":false,"subId":"S414465528"},{"speciesCode":"rethaw","comName":"Red-tailed
+        Hawk","sciName":"Buteo jamaicensis","locId":"L4565359","locName":"Olde Quarry
+        Park","obsDt":"2026-12-01 18:15","howMany":1,"lat":40.0016211,"lng":-82.8084493,"obsValid":true,"obsReviewed":false,"locationPrivate":false,"subId":"S414465528"}]'
+  recorded_at: 2026-12-02 03:04:05
+- request:
+    method: GET
+    uri: https://api.ebird.org/v2/data/obs/US-OR-029/recent?maxResults=3
+  response:
+    status: 200
+    headers:
+      cache-control: no-cache, no-store, max-age=0, must-revalidate
+      content-encoding: gzip
+      content-type: application/json;charset=utf-8
+      date: Wed, 02 Dec 2026 03:04:01 GMT
+      expires: '0'
+      pragma: no-cache
+      ratelimit: '"policy";r=435,"burst";r=21'
+      ratelimit-policy: '"policy";q=500;w=3600,"burst";q=25;w=5'
+      strict-transport-security: max-age=31536000 ; includeSubDomains
+      vary:
+      - Accept-Encoding
+      - Origin
+      - Access-Control-Request-Method
+      - Access-Control-Request-Headers
+      x-content-type-options: nosniff
+      x-frame-options: DENY
+      x-xss-protection: '0'
+    body:
+      string: '[{"speciesCode":"amecro","comName":"American Crow","sciName":"Corvus
+        brachyrhynchos","locId":"L80215345","locName":"490 Murphy Rd, Medford US-OR
+        42.32007, -122.82902","obsDt":"2026-12-01 15:36","howMany":56,"lat":42.320071,"lng":-122.829021,"obsValid":true,"obsReviewed":false,"locationPrivate":true,"subId":"S414468233"},{"speciesCode":"comrav","comName":"Common
+        Raven","sciName":"Corvus corax","locId":"L80215345","locName":"490 Murphy
+        Rd, Medford US-OR 42.32007, -122.82902","obsDt":"2026-12-01 15:36","howMany":3,"lat":42.320071,"lng":-122.829021,"obsValid":true,"obsReviewed":false,"locationPrivate":true,"subId":"S414468233"},{"speciesCode":"daejun","comName":"Dark-eyed
+        Junco","sciName":"Junco hyemalis","locId":"L80215345","locName":"490 Murphy
+        Rd, Medford US-OR 42.32007, -122.82902","obsDt":"2026-12-01 15:36","howMany":2,"lat":42.320071,"lng":-122.829021,"obsValid":true,"obsReviewed":false,"locationPrivate":true,"subId":"S414468233"}]'
+  recorded_at: 2026-12-02 03:04:05
+- request:
+    method: GET
+    uri: https://api.ebird.org/v2/data/obs/L109339/recent/amecro?detail=full
+  response:
+    status: 200
+    headers:
+      cache-control: no-cache, no-store, max-age=0, must-revalidate
+      content-encoding: gzip
+      content-type: application/json;charset=utf-8
+      date: Wed, 02 Dec 2026 03:04:01 GMT
+      expires: '0'
+      pragma: no-cache
+      ratelimit: '"policy";r=434,"burst";r=21'
+      ratelimit-policy: '"policy";q=500;w=3600,"burst";q=25;w=5'
+      strict-transport-security: max-age=31536000 ; includeSubDomains
+      vary:
+      - Accept-Encoding
+      - Origin
+      - Access-Control-Request-Method
+      - Access-Control-Request-Headers
+      x-content-type-options: nosniff
+      x-frame-options: DENY
+      x-xss-protection: '0'
+    body:
+      string: '[{"speciesCode":"amecro","comName":"American Crow","sciName":"Corvus
+        brachyrhynchos","locId":"L109339","locName":"IRWD San Joaquin Marsh & Wildlife
+        Sanctuary","obsDt":"2026-12-01 15:55","howMany":150,"lat":33.6637274,"lng":-117.8426814,"obsValid":true,"obsReviewed":false,"locationPrivate":false,"subId":"S414476351","subnational2Code":"US-CA-059","subnational2Name":"Orange","subnational1Code":"US-CA","subnational1Name":"California","countryCode":"US","countryName":"United
+        States","userDisplayName":"Martin Fee","obsId":"OBS5143048090","checklistId":"CL25435","presenceNoted":false,"hasComments":false,"hasRichMedia":false,"firstName":"Martin","lastName":"Fee"}]'
+  recorded_at: 2026-12-02 03:04:06
+recorded_with: VCR-vcr/2.1.0

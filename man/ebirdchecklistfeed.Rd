@@ -44,6 +44,8 @@ A data.frame containing the collected information:
 
 "obsTime": observation time (24hr)
 
+"isoObsDate": ISO observation date and time
+
 "subID": deprecated submission identifier
 
 "loc": delimited string of location descriptors
@@ -58,7 +60,7 @@ ebirdchecklistfeed(loc = "L207391", date = "2020-03-24", max = 10)
 }
 }
 \references{
-\url{http://ebird.org/}
+\url{https://ebird.org/home}
 }
 \author{
 Marianna Foos \email{marianna.foos@gmail.com}

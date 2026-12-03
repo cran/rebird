@@ -38,7 +38,7 @@
 #' @author Sebastian Pardo \email{sebpardo@@gmail.com},
 #'    Andy Teucher \email{andy.teucher@@gmail.com},
 #'    Guy Babineau \email{guy.babineau@@gmail.com}
-#' @references \url{http://ebird.org/}
+#' @references \url{https://ebird.org/home}
 
 ebirdregioninfo <- function(loc, format = "full", key = NULL, ...) {
   if (length(loc) > 1) {
@@ -68,25 +68,22 @@ ebirdregioninfo <- function(loc, format = "full", key = NULL, ...) {
   if (tt$status_code == 403 & is.raw(content(tt))) {
     stop_for_status(tt, task = "connect to eBird API. Invalid token")
   }
-  if (tt$status_code == 410) {
+  if (tt$status_code == 410 || is.raw(content(tt))) { # API Returning code 200 for invalid hotspots
     stop(paste("No such hotspot:", loc))
   }
   stop_for_status(tt)
   
   ss <- content(tt, as = "text", encoding = "UTF-8")
   json <- jsonlite::fromJSON(ss, FALSE)
-  if (length(json) == 0) stop(paste("No region with code", loc))
   
   if (regtype == "hotspot") {
     df <- as_tibble(json)
   } else {
-    df <- bind_cols(lapply(json, as_tibble)) 
+    if (! "result" %in% names(json)) stop(paste("No region with code", loc))
+    # rename column name for region info (defaults to "result")
+    df <- as_tibble(
+      c(region = json$result, json$bounds))
   }
-  
-  # rename column name for region info (defaults to "result") 
-  if (names(df)[1] == "value") {
-    names(df)[1] <- "region" 
-  } 
   
   df
 }

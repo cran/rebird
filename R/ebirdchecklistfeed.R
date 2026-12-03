@@ -26,6 +26,7 @@
 #'    (e.g. 'YYYY-MM-DD', or 'YYYY-MM-DD hh:mm'). Hours and minutes are excluded 
 #'    if the observer did not report an observation time
 #' @return "obsTime": observation time (24hr)
+#' @return "isoObsDate": ISO observation date and time
 #' @return "subID": deprecated submission identifier
 #' @return "loc": delimited string of location descriptors
 #' @export
@@ -33,7 +34,7 @@
 #' ebirdchecklistfeed(loc = "L207391", date = "2020-03-24", max = 10)
 #' }
 #' @author Marianna Foos \email{marianna.foos@@gmail.com}
-#' @references \url{http://ebird.org/}
+#' @references \url{https://ebird.org/home}
 ebirdchecklistfeed <-  function(loc, date, max = 10, sleep = 0, key = NULL, ...)
 {
   historicDate = as.Date(date)
